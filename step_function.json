@@ -1,0 +1,51 @@
+{
+  "Comment": "State machine to orchestrate SFTP ingestion and CSV-to-MQ publishing Glue jobs",
+  "StartAt": "StartSftpIngestionJob",
+  "States": {
+    "StartSftpIngestionJob": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": {
+        "JobName": "client-order-sftp-ingestion"
+      },
+      "Next": "StartCsvToMqPublisherJob",
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "Next": "NotifyFailure"
+        }
+      ]
+    },
+    "NotifyFailure": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::sns:publish",
+      "Parameters": {
+        "Message.$": "$",
+        "TopicArn": "arn:aws:sns:us-east-1:123456789012:client-order-pipeline-failure"
+      },
+      "Next": "Fail"
+    },
+    "Fail": {
+      "Type": "Fail",
+      "Error": "GlueJobFailed"
+    },
+    "StartCsvToMqPublisherJob": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::glue:startJobRun.sync",
+      "Parameters": {
+        "JobName": "client-order-csv-to-mq-publisher"
+      },
+      "End": true,
+      "Catch": [
+        {
+          "ErrorEquals": [
+            "States.ALL"
+          ],
+          "Next": "NotifyFailure"
+        }
+      ]
+    }
+  }
+}
