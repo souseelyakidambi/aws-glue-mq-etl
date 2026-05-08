@@ -27,10 +27,10 @@ public_glue_repo/
 
 ## Glue jobs
 
-### 1) `client-order-sftp-ingestion`
+### 1) `SFTP File Ingestion`
 Reads matching files from SFTP and uploads them to S3.
 
-### 2) `client-order-csv-to-mq-publisher`
+### 2) `S3(CSV) to MQ Publisher`
 Reads staged files from S3, converts rows to JSON, publishes them to MQ, and archives processed files.
 
 ## Third-party dependencies for Glue
