@@ -6,7 +6,7 @@ This repository contains a public-safe example of an AWS Glue pipeline that:
 2. Uploads them into Amazon S3.
 3. Reads the files from S3 in a second Glue job.
 4. Converts each row into a JSON message.
-5. Publishes each message to a message queue.
+5. Publishes each message to a message queue (AWS MQ for this project).
 6. Orchestrates the jobs with AWS Step Functions.
 
 ## Project structure
